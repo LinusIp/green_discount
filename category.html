@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Discount - Categories</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* FILTER BUTTONS */
+    .filters {
+      padding: 12px 20px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      background: #e5f7e5;
+      color: #2c7d37;
+      border: 1px solid #b6e2b7;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      background: #2c7d37;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .filter-btn.active {
+      background: #2c7d37;
+      color: #fff;
+    }
+
+    /* MAP */
+    #map-section {
+      margin: 0 20px 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* PRODUCTS */
+    .product-card {
+      background: #fafafa;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-header">
+  <a href="index.html"><img src="back.png" alt="Back" class="icon-small"></a>
+  <h1>Product List</h1>
+  <span style="width:22px;"></span>
+</header>
+
+<section id="map-section" style="width:100%; height:200px;">
+  <iframe 
+    id="map-frame"
+    width="100%" 
+    height="100%" 
+    style="border:0;"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</section>
+
+<section class="filters">
+  <button class="filter-btn active">All</button>
+  <button class="filter-btn">Fruits</button>
+  <button class="filter-btn">Bakery</button>
+  <button class="filter-btn">Vegetables</button>
+  <button class="filter-btn">Drinks</button>
+</section>
+
+<section class="product-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0 20px 80px;">
+  <div class="product-card">
+    <img src="green_apple.jpg" alt="Apple" style="width:100%;border-radius:14px;">
+    <p style="font-weight:600;margin-top:8px;">$3.50</p>
+  </div>
+  <div class="product-card">
+    <img src="banana.jpg" alt="Banana" style="width:100%;border-radius:14px;">
+    <p style="font-weight:600;margin-top:8px;">$2.50</p>
+  </div>
+  <div class="product-card">
+    <img src="tomato.jpg" alt="Tomato" style="width:100%;border-radius:14px;">
+    <p style="font-weight:600;margin-top:8px;">$2.00</p>
+  </div>
+  <div class="product-card">
+    <img src="bread1.webp" alt="Bread" style="width:100%;border-radius:14px;">
+    <p style="font-weight:600;margin-top:8px;">$2.50</p>
+  </div>
+</section>
+
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item">
+    <img src="home.png" alt="Home" />
+    <span>Home</span>
+  </a>
+  <a href="category.html" class="nav-item active">
+    <img src="categories_icon.png" alt="Category" />
+    <span>Category</span>
+  </a>
+  <a href="scan.html" class="nav-item">
+    <img src="ai.png" alt="AI Scan" />
+    <span>AI Scan</span>
+  </a>
+  <a href="cart.html" class="nav-item">
+    <img src="cart_icon.png" alt="Cart" />
+    <span>Cart</span>
+  </a>
+  <a href="profile.html" class="nav-item">
+    <img src="profile.png" alt="Profile" />
+    <span>Profile</span>
+  </a>
+</nav>
+
+<script>
+  // Parse URL params
+  const params = new URLSearchParams(window.location.search);
+  const storeName = params.get('store') || 'Store';
+  const lat = parseFloat(params.get('lat'));
+  const lon = parseFloat(params.get('lon'));
+
+  // Update page title
+  document.querySelector('.top-header h1').textContent = storeName;
+
+  // Set Google Maps embed URL
+  if (lat && lon) {
+    const mapFrame = document.getElementById('map-frame');
+    const mapURL = `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+    mapFrame.src = mapURL;
+  } else {
+    document.getElementById('map-section').innerHTML = '<p style="padding:20px;text-align:center;">No map available.</p>';
+  }
+
+  // Filter button active toggle
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
